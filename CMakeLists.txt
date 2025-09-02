@@ -342,7 +342,7 @@ endif()
 find_package(Gflags REQUIRED)
 include_directories(SYSTEM ${GFLAGS_INCLUDE_DIR})
 
-find_package(Glog REQUIRED)
+find_package(glog CONFIG QUIET)
 add_compile_definitions(GLOG_NO_ABBREVIATED_SEVERITIES)
 
 # We indirectly depend on boost.  This logic needs to match
@@ -488,7 +488,6 @@ target_link_libraries(third_party_deps INTERFACE
 )
 target_include_directories(third_party_deps INTERFACE
   ${FOLLY_INCLUDE_DIR}
-  ${GLOG_INCLUDE_DIR}
   ${GFLAGS_INCLUDE_DIR}
   ${Boost_INCLUDE_DIRS}
 )
